@@ -19,11 +19,7 @@
             --radius: 12px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -47,50 +43,20 @@
             border: 1px solid var(--border-color);
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
+        .header { text-align: center; margin-bottom: 24px; }
+        .header h1 { font-size: 1.4rem; font-weight: 700; color: #111827; margin-bottom: 4px; }
+        .header p { font-size: 0.9rem; color: var(--muted-color); }
 
-        .header h1 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 4px;
-        }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
+        .optional-tag { font-weight: 400; color: var(--muted-color); font-size: 0.8rem; }
 
-        .header p {
-            font-size: 0.9rem;
-            color: var(--muted-color);
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #374151;
-        }
-
-        .optional-tag {
-            font-weight: 400;
-            color: var(--muted-color);
-            font-size: 0.8rem;
-        }
-
-        input[type="text"],
-        input[type="tel"],
-        input[type="number"] {
+        input[type="text"], input[type="tel"], input[type="number"] {
             width: 100%;
             padding: 11px 14px;
             font-size: 1rem;
             border: 1px solid #d1d5db;
             border-radius: 8px;
-            transition: border-color 0.2s, box-shadow 0.2s;
             outline: none;
             color: var(--text-color);
             background: #ffffff;
@@ -101,13 +67,7 @@
             box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
         }
 
-        .amount-presets {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-top: 8px;
-        }
-
+        .amount-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
         .preset-btn {
             background: #f3f4f6;
             border: 1px solid #e5e7eb;
@@ -117,94 +77,44 @@
             font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.15s;
             text-align: center;
         }
+        .preset-btn.active { background: var(--accent-bg); border-color: var(--primary-color); color: var(--primary-color); }
 
-        .preset-btn:hover {
-            background: #e5e7eb;
-        }
-
-        .preset-btn.active {
-            background: var(--accent-bg);
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-        }
-
-        .btn-primary {
+        .btn-primary, .btn-download, .btn-secondary {
             width: 100%;
-            background-color: var(--primary-color);
-            color: #ffffff;
-            border: none;
-            padding: 13px;
-            font-size: 1rem;
-            font-weight: 600;
             border-radius: 8px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s;
-            margin-top: 8px;
+            margin-top: 10px;
         }
 
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-        }
+        .btn-primary { background-color: var(--primary-color); color: #fff; border: none; padding: 13px; font-size: 1rem; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
 
         .btn-download {
-            width: 100%;
             background-color: var(--success-color);
-            color: #ffffff;
+            color: #fff;
             border: none;
             padding: 13px;
             font-size: 1rem;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            margin-top: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
+        .btn-download:hover { background-color: var(--success-hover); }
 
-        .btn-download:hover {
-            background-color: var(--success-hover);
-        }
+        .btn-secondary { background-color: #fff; color: var(--text-color); border: 1px solid #d1d5db; padding: 10px; font-size: 0.9rem; font-weight: 500; }
 
-        .btn-secondary {
-            width: 100%;
-            background-color: #ffffff;
-            color: var(--text-color);
-            border: 1px solid #d1d5db;
-            padding: 10px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.15s;
-            margin-top: 8px;
-        }
-
-        .btn-secondary:hover {
-            background-color: #f9fafb;
-        }
-
-        #qr-section {
-            display: none;
-            margin-top: 24px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
-
+        #qr-section { display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color); text-align: center; }
         #qr-canvas {
             display: block;
             margin: 12px auto;
             padding: 14px;
-            background: #ffffff;
+            background: #fff;
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             max-width: 100%;
             height: auto;
         }
@@ -221,146 +131,11 @@
             word-break: break-word;
         }
 
-        .purpose-preview strong {
-            display: block;
-            margin-bottom: 2px;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: #1d4ed8;
-        }
+        .error-msg { color: #dc2626; font-size: 0.85rem; margin-top: 8px; display: none; white-space: pre-wrap; }
 
-        .hint {
-            font-size: 0.8rem;
-            color: var(--muted-color);
-            margin-top: 10px;
-        }
-
-        .error-msg {
-            color: #dc2626;
-            font-size: 0.85rem;
-            margin-top: 8px;
-            display: none;
-            white-space: pre-wrap;
-        }
-
-        .guide-section {
-            margin-top: 28px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .guide-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #111827;
-            text-align: center;
-            margin-bottom: 14px;
-        }
-
-        .guide-steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .guide-card {
-            background: #f9fafb;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 8px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .guide-step-num {
-            width: 22px;
-            height: 22px;
-            background: var(--primary-color);
-            color: #ffffff;
-            border-radius: 50%;
-            font-size: 0.75rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
-
-        .guide-illustration {
-            width: 56px;
-            height: 56px;
-            margin-bottom: 8px;
-        }
-
-        .guide-text {
-            font-size: 0.76rem;
-            line-height: 1.35;
-            color: #374151;
-        }
-
-        .guide-text strong {
-            color: #111827;
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        details.requisites {
-            margin-top: 22px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 14px;
-            font-size: 0.82rem;
-            color: var(--muted-color);
-        }
-
-        details.requisites summary {
-            cursor: pointer;
-            font-weight: 600;
-            color: #4b5563;
-            user-select: none;
-            outline: none;
-        }
-
-        .req-list {
-            margin-top: 10px;
-            line-height: 1.65;
-            color: #374151;
-        }
-
-        .req-list div {
-            margin-bottom: 3px;
-        }
-
-        @media (max-width: 420px) {
-            .guide-steps {
-                grid-template-columns: 1fr;
-            }
-            .guide-card {
-                flex-direction: row;
-                text-align: left;
-                gap: 12px;
-                padding: 10px 12px;
-            }
-            .guide-step-num {
-                margin-bottom: 0;
-                flex-shrink: 0;
-            }
-            .guide-illustration {
-                width: 44px;
-                height: 44px;
-                margin-bottom: 0;
-                flex-shrink: 0;
-            }
-        }
-
-        @media print {
-            body { background: #ffffff; padding: 0; }
-            .container { box-shadow: none; border: none; max-width: 100%; }
-            form, .btn-download, .btn-secondary, details.requisites, .hint, .guide-section { display: none !important; }
-            #qr-section { display: block !important; border-top: none; margin-top: 0; }
-        }
+        details.requisites { margin-top: 22px; border-top: 1px solid var(--border-color); padding-top: 14px; font-size: 0.82rem; color: var(--muted-color); }
+        details.requisites summary { cursor: pointer; font-weight: 600; color: #4b5563; }
+        .req-list { margin-top: 10px; line-height: 1.65; color: #374151; }
     </style>
 </head>
 <body>
@@ -374,12 +149,12 @@
     <form id="qr-form" novalidate>
         <div class="form-group">
             <label for="fullname">Фамилия Имя Отчество</label>
-            <input type="text" id="fullname" placeholder="Давтян Давид Артурович" required autocomplete="name">
+            <input type="text" id="fullname" placeholder="Саркисян Армен Вазгенович" required autocomplete="name">
         </div>
 
         <div class="form-group">
             <label for="phone">Номер телефона</label>
-            <input type="tel" id="phone" placeholder="+7 (951) 864 00 22" required autocomplete="tel">
+            <input type="tel" id="phone" placeholder="+7 (900) 123-45-67" required autocomplete="tel">
         </div>
 
         <div class="form-group">
@@ -394,79 +169,19 @@
         </div>
 
         <div id="error-msg" class="error-msg"></div>
-
         <button type="submit" class="btn-primary">Сгенерировать QR-код</button>
     </form>
 
     <div id="qr-section">
         <h2 style="font-size: 1.05rem; margin-bottom: 4px;">Ваш QR-код готов</h2>
         <p style="font-size: 0.82rem; color: var(--muted-color);">ГОСТ Р 56042-2014 — работает офлайн без интернета</p>
-
         <canvas id="qr-canvas" width="320" height="320"></canvas>
-
         <div class="purpose-preview">
             <strong>Назначение платежа:</strong>
             <span id="purpose-text"></span>
         </div>
-
-        <button type="button" class="btn-download" id="download-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Скачать QR-код
-        </button>
+        <button type="button" class="btn-download" id="download-btn">Скачать QR-код</button>
         <button type="button" class="btn-secondary" onclick="window.print()">Распечатать</button>
-
-        <p class="hint">После сканирования проверьте данные и подтвердите перевод. Без НДС.</p>
-    </div>
-
-    <div class="guide-section">
-        <div class="guide-title">Как оплатить с телефона (3 простых шага)</div>
-        <div class="guide-steps">
-            <div class="guide-card">
-                <div class="guide-step-num">1</div>
-                <svg class="guide-illustration" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="8" width="48" height="48" rx="12" fill="#ECFDF5"/>
-                    <path d="M32 18V38M32 38L24 30M32 38L40 30" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M18 44H46" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
-                <div class="guide-text">
-                    <strong>Скачайте QR</strong>
-                    Нажмите зелёную кнопку «Скачать QR-код» — картинка сохранится в галерею.
-                </div>
-            </div>
-
-            <div class="guide-card">
-                <div class="guide-step-num">2</div>
-                <svg class="guide-illustration" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="8" width="48" height="48" rx="12" fill="#EFF6FF"/>
-                    <rect x="18" y="18" width="11" height="11" rx="2" stroke="#1D4ED8" stroke-width="3"/>
-                    <rect x="35" y="18" width="11" height="11" rx="2" stroke="#1D4ED8" stroke-width="3"/>
-                    <rect x="18" y="35" width="11" height="11" rx="2" stroke="#1D4ED8" stroke-width="3"/>
-                    <path d="M36 36H40V40H36V36ZM42 42H46V46H42V42ZM36 44H40M44 36V40" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-                <div class="guide-text">
-                    <strong>Откройте банк</strong>
-                    Зайдите в приложение банка и нажмите «Оплата по QR» (или «Сканер»).
-                </div>
-            </div>
-
-            <div class="guide-card">
-                <div class="guide-step-num">3</div>
-                <svg class="guide-illustration" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="8" width="48" height="48" rx="12" fill="#FEF3C7"/>
-                    <rect x="15" y="18" width="34" height="28" rx="4" stroke="#D97706" stroke-width="3"/>
-                    <circle cx="25" cy="27" r="3" fill="#D97706"/>
-                    <path d="M17 41L27 32L34 38L40 33L47 41" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <div class="guide-text">
-                    <strong>Из галереи</strong>
-                    В окне камеры нажмите иконку «Фото / Галерея» и выберите скачанный QR-код.
-                </div>
-            </div>
-        </div>
     </div>
 
     <details class="requisites">
@@ -485,382 +200,42 @@
 </div>
 
 <script>
-    // Полноценный автономный QR Code encoder (Model 2, Byte UTF-8, ECC Level L, версии 1..20)
+    // Опциональный журнал генераций (выключен по умолчанию).
+    // Чтобы вести учёт, укажите URL вашего webhook/Google Apps Script и включите enabled: true.
+    const LOG_CONFIG = {
+        enabled: false,
+        webhookUrl: ''
+    };
+
     const OfflineQR = (function () {
-        const EXP = new Array(512);
-        const LOG = new Array(256);
+        const EXP = new Array(512), LOG = new Array(256);
         let x = 1;
-        for (let i = 0; i < 255; i++) {
-            EXP[i] = x;
-            LOG[x] = i;
-            x <<= 1;
-            if (x & 0x100) x ^= 0x11d;
-        }
+        for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
         for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-        function gfMul(a, b) {
-            return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
-        }
-
+        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
         function rsGenPoly(nsym) {
             let g = [1];
             for (let i = 0; i < nsym; i++) {
-                const ng = new Array(g.length + 1).fill(0);
-                const root = EXP[i];
-                for (let j = 0; j < g.length; j++) {
-                    ng[j] ^= g[j];
-                    ng[j + 1] ^= gfMul(g[j], root);
-                }
+                const ng = new Array(g.length + 1).fill(0), root = EXP[i];
+                for (let j = 0; j < g.length; j++) { ng[j] ^= g[j]; ng[j + 1] ^= gfMul(g[j], root); }
                 g = ng;
             }
             return g;
         }
-
         function rsEncode(msg, nsym) {
-            const gen = rsGenPoly(nsym);
-            const res = msg.concat(new Array(nsym).fill(0));
+            const gen = rsGenPoly(nsym), res = msg.concat(new Array(nsym).fill(0));
             for (let i = 0; i < msg.length; i++) {
                 const coef = res[i];
-                if (coef !== 0) {
-                    for (let j = 1; j < gen.length; j++) {
-                        res[i + j] ^= gfMul(gen[j], coef);
-                    }
-                }
+                if (coef !== 0) for (let j = 1; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
             }
             return res.slice(msg.length);
         }
-
-        // [version, totalCw, ecCw, g1n, g1d, g2n, g2d]
         const TABLE = [
-            [1, 26, 7, 1, 19, 0, 0], [2, 44, 10, 1, 34, 0, 0], [3, 70, 15, 1, 55, 0, 0],
-            [4, 100, 20, 1, 80, 0, 0], [5, 134, 26, 1, 108, 0, 0], [6, 172, 18, 2, 68, 0, 0],
-            [7, 196, 20, 2, 78, 0, 0], [8, 242, 24, 2, 97, 0, 0], [9, 292, 30, 2, 116, 0, 0],
-            [10, 346, 18, 2, 68, 2, 69], [11, 404, 20, 4, 81, 0, 0], [12, 466, 24, 2, 92, 2, 93],
-            [13, 532, 26, 4, 107, 0, 0], [14, 581, 30, 3, 115, 1, 116], [15, 655, 22, 5, 87, 1, 88],
-            [16, 733, 24, 5, 98, 1, 99], [17, 815, 28, 1, 107, 5, 108], [18, 901, 30, 5, 120, 1, 121],
-            [19, 991, 28, 3, 113, 4, 114], [20, 1085, 28, 3, 107, 5, 108]
+            [1,26,7,1,19,0,0],[2,44,10,1,34,0,0],[3,70,15,1,55,0,0],[4,100,20,1,80,0,0],[5,134,26,1,108,0,0],
+            [6,172,18,2,68,0,0],[7,196,20,2,78,0,0],[8,242,24,2,97,0,0],[9,292,30,2,116,0,0],[10,346,18,2,68,2,69],
+            [11,404,20,4,81,0,0],[12,466,24,2,92,2,93],[13,532,26,4,107,0,0],[14,581,30,3,115,1,116],[15,655,22,5,87,1,88],
+            [16,733,24,5,98,1,99],[17,815,28,1,107,5,108],[18,901,30,5,120,1,121],[19,991,28,3,113,4,114],[20,1085,28,3,107,5,108]
         ];
-
         const ALIGN = {
-            2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34],
-            7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50],
-            11: [6, 30, 54], 12: [6, 32, 58], 13: [6, 34, 62], 14: [6, 26, 46, 66],
-            15: [6, 26, 48, 70], 16: [6, 26, 50, 74], 17: [6, 30, 54, 78],
-            18: [6, 30, 56, 82], 19: [6, 30, 58, 86], 20: [6, 34, 62, 90]
-        };
-
-        function bchFormat(dataBits) {
-            let d = dataBits << 10;
-            const g = 0x537;
-            for (let i = 4; i >= 0; i--) {
-                if ((d >> (i + 10)) & 1) d ^= (g << i);
-            }
-            return ((dataBits << 10) | d) ^ 0x5412;
-        }
-
-        function bchVersion(v) {
-            let d = v << 12;
-            const g = 0x1f25;
-            for (let i = 5; i >= 0; i--) {
-                if ((d >> (i + 12)) & 1) d ^= (g << i);
-            }
-            return (v << 12) | d;
-        }
-
-        function maskCond(m, r, c) {
-            if (m === 0) return (r + c) % 2 === 0;
-            if (m === 1) return r % 2 === 0;
-            if (m === 2) return c % 3 === 0;
-            if (m === 3) return (r + c) % 3 === 0;
-            if (m === 4) return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
-            if (m === 5) return ((r * c) % 2 + (r * c) % 3) === 0;
-            if (m === 6) return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
-            return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
-        }
-
-        function penalty(grid) {
-            const n = grid.length;
-            let score = 0;
-            for (let r = 0; r < n; r++) {
-                let run = 1;
-                for (let c = 1; c < n; c++) {
-                    if (grid[r][c] === grid[r][c - 1]) run++;
-                    else { if (run >= 5) score += 3 + (run - 5); run = 1; }
-                }
-                if (run >= 5) score += 3 + (run - 5);
-            }
-            for (let c = 0; c < n; c++) {
-                let run = 1;
-                for (let r = 1; r < n; r++) {
-                    if (grid[r][c] === grid[r - 1][c]) run++;
-                    else { if (run >= 5) score += 3 + (run - 5); run = 1; }
-                }
-                if (run >= 5) score += 3 + (run - 5);
-            }
-            for (let r = 0; r < n - 1; r++) {
-                for (let c = 0; c < n - 1; c++) {
-                    const v = grid[r][c];
-                    if (v === grid[r][c + 1] && v === grid[r + 1][c] && v === grid[r + 1][c + 1]) score += 3;
-                }
-            }
-            return score;
-        }
-
-        function encode(text) {
-            const bytes = Array.from(new TextEncoder().encode(text));
-            let row = null;
-            for (const r of TABLE) {
-                const ver = r[0], dataCap = r[3] * r[4] + r[5] * r[6];
-                const cntBits = ver < 10 ? 8 : 16;
-                if (Math.ceil((4 + cntBits + bytes.length * 8) / 8) <= dataCap) {
-                    row = r;
-                    break;
-                }
-            }
-            if (!row) throw new Error('Слишком длинный текст для QR версии 20');
-
-            const [ver, , ecCw, g1n, g1d, g2n, g2d] = row;
-            const dataCap = g1n * g1d + g2n * g2d;
-            const cntBits = ver < 10 ? 8 : 16;
-
-            const bits = [];
-            const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
-            push(0b0100, 4);
-            push(bytes.length, cntBits);
-            for (const b of bytes) push(b, 8);
-            const term = Math.min(4, dataCap * 8 - bits.length);
-            push(0, term);
-            while (bits.length % 8 !== 0) bits.push(0);
-
-            const cw = [];
-            for (let i = 0; i < bits.length; i += 8) {
-                let v = 0;
-                for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
-                cw.push(v);
-            }
-            const pads = [0xec, 0x11];
-            let pIdx = 0;
-            while (cw.length < dataCap) cw.push(pads[pIdx++ % 2]);
-
-            const dataBlocks = [], ecBlocks = [];
-            let pos = 0;
-            for (let i = 0; i < g1n; i++) { const b = cw.slice(pos, pos + g1d); pos += g1d; dataBlocks.push(b); ecBlocks.push(rsEncode(b, ecCw)); }
-            for (let i = 0; i < g2n; i++) { const b = cw.slice(pos, pos + g2d); pos += g2d; dataBlocks.push(b); ecBlocks.push(rsEncode(b, ecCw)); }
-
-            const finalCw = [];
-            const maxD = Math.max(...dataBlocks.map(b => b.length));
-            for (let i = 0; i < maxD; i++) for (const b of dataBlocks) if (i < b.length) finalCw.push(b[i]);
-            for (let i = 0; i < ecCw; i++) for (const b of ecBlocks) finalCw.push(b[i]);
-
-            const size = ver * 4 + 17;
-            const mat = Array.from({ length: size }, () => new Array(size).fill(null));
-            const func = Array.from({ length: size }, () => new Array(size).fill(false));
-
-            const setMod = (r, c, val, isFunc = true) => {
-                if (r >= 0 && r < size && c >= 0 && c < size) {
-                    mat[r][c] = val ? 1 : 0;
-                    if (isFunc) func[r][c] = true;
-                }
-            };
-            const finder = (r0, c0) => {
-                for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
-                    const on = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
-                    setMod(r0 + r, c0 + c, on, true);
-                }
-            };
-            finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
-            for (let i = 8; i < size - 8; i++) { setMod(6, i, i % 2 === 0, true); setMod(i, 6, i % 2 === 0, true); }
-
-            if (ver >= 2) {
-                const centers = ALIGN[ver];
-                const last = centers[centers.length - 1];
-                for (const r of centers) for (const c of centers) {
-                    if ((r === 6 && c === 6) || (r === 6 && c === last) || (r === last && c === 6)) continue;
-                    for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
-                        setMod(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0), true);
-                    }
-                }
-            }
-            setMod(size - 8, 8, true, true);
-
-            for (let i = 0; i < 9; i++) { if (i !== 6) { func[8][i] = true; func[i][8] = true; } }
-            for (let i = 0; i < 8; i++) { func[8][size - 1 - i] = true; func[size - 1 - i][8] = true; }
-            if (ver >= 7) {
-                for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) {
-                    func[i][size - 11 + j] = true;
-                    func[size - 11 + j][i] = true;
-                }
-            }
-
-            let bitIdx = 0;
-            const totalBits = finalCw.length * 8;
-            let col = size - 1, up = true;
-            while (col > 0) {
-                if (col === 6) col--;
-                for (let i = 0; i < size; i++) {
-                    const r = up ? (size - 1 - i) : i;
-                    for (const dc of [0, -1]) {
-                        const c = col + dc;
-                        if (!func[r][c]) {
-                            const bit = bitIdx < totalBits ? ((finalCw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1) : 0;
-                            mat[r][c] = bit;
-                            bitIdx++;
-                        }
-                    }
-                }
-                col -= 2;
-                up = !up;
-            }
-
-            let bestGrid = null, bestScore = Infinity;
-            const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-            const coords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
-
-            for (let m = 0; m < 8; m++) {
-                const grid = mat.map(r => r.slice());
-                for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
-                    if (!func[r][c] && maskCond(m, r, c)) grid[r][c] ^= 1;
-                }
-                const fmt = bchFormat((1 << 3) | m);
-                for (let i = 0; i < 15; i++) {
-                    const bit = (fmt >> (14 - i)) & 1;
-                    grid[coords1[i][0]][coords1[i][1]] = bit;
-                    grid[coords2[i][0]][coords2[i][1]] = bit;
-                }
-                if (ver >= 7) {
-                    const vb = bchVersion(ver);
-                    for (let i = 0; i < 18; i++) {
-                        const bit = (vb >> i) & 1;
-                        const r = Math.floor(i / 3), c = size - 11 + (i % 3);
-                        grid[r][c] = bit;
-                        grid[c][r] = bit;
-                    }
-                }
-                const sc = penalty(grid);
-                if (sc < bestScore) { bestScore = sc; bestGrid = grid; }
-            }
-            return bestGrid;
-        }
-
-        function drawToCanvas(text, canvas) {
-            const grid = encode(text);
-            const n = grid.length;
-            const quiet = 4;
-            const scale = Math.max(4, Math.floor(420 / (n + quiet * 2)));
-            const pxSize = (n + quiet * 2) * scale;
-            canvas.width = pxSize;
-            canvas.height = pxSize;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, pxSize, pxSize);
-            ctx.fillStyle = '#000000';
-            for (let r = 0; r < n; r++) {
-                for (let c = 0; c < n; c++) {
-                    if (grid[r][c]) {
-                        ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-                    }
-                }
-            }
-        }
-
-        return { drawToCanvas };
-    })();
-
-    const REQUISITES = {
-        Name: 'ВОАКХОО "АНИ"',
-        PersonalAcc: '40703810713000019939',
-        BankName: 'Центрально-Черноземный банк ПАО Сбербанк',
-        BIC: '042007681',
-        CorrespAcc: '30101810600000000681',
-        PayeeINN: '3663025252',
-        KPP: '366501001',
-        OKTMO: '20701000001'
-    };
-
-    const form = document.getElementById('qr-form');
-    const fullnameInput = document.getElementById('fullname');
-    const phoneInput = document.getElementById('phone');
-    const amountInput = document.getElementById('amount');
-    const errorMsg = document.getElementById('error-msg');
-    const qrSection = document.getElementById('qr-section');
-    const qrCanvas = document.getElementById('qr-canvas');
-    const purposeText = document.getElementById('purpose-text');
-    const downloadBtn = document.getElementById('download-btn');
-    const presetButtons = document.querySelectorAll('.preset-btn');
-
-    const syncPresets = () => {
-        presetButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-sum') === amountInput.value));
-    };
-
-    amountInput.addEventListener('input', function () {
-        this.value = this.value.replace(/[^0-9]/g, '');
-        syncPresets();
-    });
-
-    presetButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            amountInput.value = this.getAttribute('data-sum');
-            syncPresets();
-        });
-    });
-
-    function buildGostString(fullname, phone, amountRub) {
-        const purpose = 'Добровольное пожертвование. От: ' + fullname + '. Тел: ' + phone + '. Без НДС.';
-        const fields = [
-            'ST00012',
-            'Name=' + REQUISITES.Name,
-            'PersonalAcc=' + REQUISITES.PersonalAcc,
-            'BankName=' + REQUISITES.BankName,
-            'BIC=' + REQUISITES.BIC,
-            'CorrespAcc=' + REQUISITES.CorrespAcc,
-            'PayeeINN=' + REQUISITES.PayeeINN,
-            'KPP=' + REQUISITES.KPP,
-            'OKTMO=' + REQUISITES.OKTMO,
-            'Purpose=' + purpose
-        ];
-
-        const wholeRub = parseInt(amountRub, 10);
-        if (!isNaN(wholeRub) && wholeRub > 0) {
-            fields.push('Sum=' + (wholeRub * 100));
-        }
-
-        return { payload: fields.join('|'), purpose };
-    }
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const fullname = fullnameInput.value.trim();
-        const phone = phoneInput.value.trim();
-        const amount = amountInput.value.trim();
-
-        if (!fullname || !phone) {
-            errorMsg.textContent = 'Пожалуйста, заполните ФИО и номер телефона.';
-            errorMsg.style.display = 'block';
-            return;
-        }
-
-        try {
-            const { payload, purpose } = buildGostString(fullname, phone, amount);
-            OfflineQR.drawToCanvas(payload, qrCanvas);
-            errorMsg.style.display = 'none';
-            purposeText.textContent = purpose;
-            qrSection.style.display = 'block';
-            qrSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } catch (err) {
-            errorMsg.textContent = 'Ошибка генерации: ' + err.message;
-            errorMsg.style.display = 'block';
-        }
-    });
-
-    downloadBtn.addEventListener('click', function () {
-        const link = document.createElement('a');
-        link.href = qrCanvas.toDataURL('image/png');
-        link.download = 'qr-donation-ani.png';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    });
-</script>
-
-</body>
-</html>
+            2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50],
+            11:[6,30,54],12:[6,32,58],13:[6,34,62],
